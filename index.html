@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图片字幕生成器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1 class="title">图片字幕生成器</h1>
+    <div class="layout">
+      <section class="card sidebar">
+        <div class="group">
+          <label class="label">上传图片</label>
+          <div class="file-row">
+            <input id="file-input" type="file" accept="image/*" />
+          </div>
+          <div id="file-name" class="file-name"></div>
+        </div>
+
+        <div class="group">
+          <div class="grid-2">
+            <div class="field">
+              <label class="label">字幕高度</label>
+              <input id="subtitle-height" type="number" min="20" value="80" />
+            </div>
+            <div class="field">
+              <label class="label">字体大小</label>
+              <input id="font-size" type="number" min="10" value="40" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="label">字体颜色</label>
+              <input id="font-color" type="color" value="#ffffff" />
+            </div>
+            <div class="field">
+              <label class="label">轮廓颜色</label>
+              <input id="stroke-color" type="color" value="#000000" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="label">字体样式</label>
+              <select id="font-family">
+                <option value="'Microsoft YaHei', PingFangSC, 'Helvetica Neue', Arial, sans-serif">微软雅黑</option>
+                <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Arial, sans-serif">系统无衬线</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label">字体粗细</label>
+              <select id="font-weight">
+                <option value="normal">正常</option>
+                <option value="bold">加粗</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="label">行间距</label>
+              <input id="line-gap" type="number" min="0" value="8" />
+            </div>
+            <div class="field">
+              <label class="label">左右内边距</label>
+              <input id="padding-x" type="number" min="0" value="24" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="label">底部安全区</label>
+              <input id="safe-bottom" type="number" min="0" value="12" />
+            </div>
+            <div class="field">
+              <label class="label">对齐方式</label>
+              <select id="align">
+                <option value="center">居中</option>
+                <option value="left">左对齐</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="label">背景颜色</label>
+              <input id="bg-color" type="color" value="#000000" />
+            </div>
+            <div class="field">
+              <label class="label">背景不透明度</label>
+              <input id="bg-opacity" type="range" min="0" max="1" step="0.05" value="0.6" />
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="label">字幕内容</label>
+          <textarea id="subtitles-text" rows="6" placeholder="每一行将生成一条字幕背景"></textarea>
+        </div>
+
+        <div class="group">
+          <div class="grid-2">
+            <div class="field">
+              <label class="label">导出格式</label>
+              <select id="export-format">
+                <option value="png">png</option>
+                <option value="jpg">jpg</option>
+                <option value="webp">webp</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label">导出倍率</label>
+              <select id="export-scale">
+                <option value="1">1x</option>
+                <option value="2">2x</option>
+                <option value="3">3x</option>
+              </select>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="action-row">
+          <button id="generate-btn" class="btn primary">生成字幕图片</button>
+          <button id="save-btn" class="btn">保存图片</button>
+        </div>
+        <div id="toast" class="toast"></div>
+      </section>
+
+      <section class="card preview">
+        <div class="preview-inner">
+          <canvas id="preview-canvas"></canvas>
+          <div id="preview-placeholder" class="placeholder">请选择图片后开始预览</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
